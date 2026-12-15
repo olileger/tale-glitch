@@ -1,0 +1,14 @@
+{
+  "name": "tale-glitch",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tale Glitch: a local, offline-friendly storytelling arcade for one to nine friends.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

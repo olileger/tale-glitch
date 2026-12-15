@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fcfbf8">
+  <meta name="description" content="Tale Glitch: glitch the tale, twist the plot. A local storytelling arcade with nine cubes and your friends.">
+  <title>Tale Glitch — The storytelling arcade</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body data-phase="setup">
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Tale Glitch home">
+        <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+          <path d="M17 7h22v4h8v9H35v-4H20v8H5v-8h6v-5h6ZM9 27h11v13H9ZM30 31h20v10H30ZM7 43h15v7h19v-7h12v10h-8v6H16v-6H7Z"/>
+          <rect x="52" y="16" width="6" height="6"/>
+          <rect x="59" y="25" width="4" height="4"/>
+          <rect x="54" y="34" width="5" height="5"/>
+        </svg>
+        <span>TALE GLITCH</span>
+      </a>
+      <nav class="top-actions" aria-label="Game options">
+        <button id="help-button" class="small-button">HOW TO PLAY <span aria-hidden="true">↗</span></button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <h1 id="page-title">GLITCH THE TALE.<br> <span>TWIST THE PLOT.</span></h1>
+        </div>
+      </section>
+
+      <div class="game-layout">
+        <aside class="party-panel panel" aria-labelledby="party-heading">
+          <div class="panel-heading">
+            <h2 id="party-heading"><span aria-hidden="true">✚</span> YOUR PARTY</h2>
+            <span id="party-count" class="counter">0 / 9</span>
+          </div>
+          <div class="party-content">
+            <form id="player-form" novalidate>
+              <label for="player-name" class="input-label">PLAYER NAME</label>
+              <div class="input-row">
+                <input id="player-name" name="player" maxlength="24" autocomplete="off" placeholder="Player name..." aria-describedby="roster-hint notice">
+                <button id="add-player" type="submit" class="add-button" aria-label="Add player">+</button>
+              </div>
+            </form>
+            <p id="roster-hint" class="sr-only">1–9 players.</p>
+            <ol id="player-list" class="player-list" aria-label="Player order"></ol>
+            <p id="notice" class="notice" role="status" aria-live="polite"></p>
+            <button id="start-button" class="primary-button"><span aria-hidden="true">▶</span> START GAME</button>
+            <button id="clear-button" class="clear-button"><span aria-hidden="true">↺</span> CLEAR</button>
+          </div>
+        </aside>
+
+        <section class="arcade-panel panel" aria-labelledby="board-heading">
+          <div class="panel-heading board-heading">
+            <h2 id="board-heading"><span class="tiny-square" aria-hidden="true"></span> THE STORY BOARD</h2>
+            <span id="phase-badge" class="phase-badge">READY</span>
+          </div>
+          <div class="board-content">
+            <div class="turn-bar">
+              <div class="turn-copy">
+                <h3 id="turn-title">Ready to roll?</h3>
+                <p id="turn-description">Add your players, then start.</p>
+              </div>
+              <div class="remaining-counter"><strong id="remaining-count">09</strong><span>CUBES LEFT</span></div>
+            </div>
+            <div id="dice-grid" class="dice-grid" aria-label="Nine story cubes"></div>
+            <div class="board-bottom">
+              <span id="round-label">ROUND 01</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="story-panel panel" aria-labelledby="story-heading">
+        <div class="story-header">
+          <h2 id="story-heading">YOUR STORY SO FAR</h2>
+          <span id="story-count">0 OF 9 CHAPTERS</span>
+        </div>
+        <ol id="story-trail" class="story-trail" aria-label="Cubes in story order"></ol>
+      </section>
+
+    </main>
+  </div>
+  <div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-header"><span class="eyebrow">THE INSTRUCTION MANUAL</span><button id="close-help" class="icon-button" aria-label="Close instructions">×</button></div>
+    <h2 id="help-title">YOUR QUEST: TELL A STORY.</h2>
+    <ol class="help-rules">
+      <li><strong>Assemble your party.</strong> Add 1–9 names in the order you want to play.</li>
+      <li><strong>Hit Start Game.</strong> All nine cubes roll. Each reveals one of its six permanent symbols.</li>
+      <li><strong>Choose your inspiration.</strong> Click any unclaimed cube. A 30-second countdown appears inside it: tell your part of the story before time runs out.</li>
+      <li><strong>Pass the story on.</strong> Finished your phrase? Click your selected cube again to pass immediately. Otherwise, it passes automatically at zero. Other cubes stay locked during the countdown. With fewer than nine players, take another turn!</li>
+      <li><strong>Stick the landing.</strong> Finishing the ninth turn ends the story. Play Again keeps your party; Clear removes everyone and cancels any countdown.</li>
+    </ol>
+    <p class="help-tip">30 seconds per image. No points or wrong answers. Help does not pause the countdown.</p>
+    <details><summary>MEET THE CUBES — ALL 54 FIXED SYMBOLS</summary><div id="symbol-catalog" class="symbol-catalog"></div></details>
+  </dialog>
+</body>
+</html>
